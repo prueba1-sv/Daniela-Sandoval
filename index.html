@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misión Huellas Cariñositas - Contra el Maltrato y Abandono</title>
+    <style>
+        /* --- ESTILOS GENERALES Y COLORES PASTEL --- */
+        :root {
+            --color-primario: #ff9ff3; /* Rosa pastel */
+            --color-secundario: #54a0ff; /* Azul cielo */
+            --color-acento: #feca57; /* Amarillo sol */
+            --color-verde: #1dd1a1; /* Verde menta */
+            --color-fondo: #fbf6ff; /* Blanco lila suave */
+            --color-texto: #5f27cd; /* Morado para el texto */
+            --fuente-principal: 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fuente-principal);
+            line-height: 1.6;
+            color: var(--color-texto);
+            background-color: var(--color-fondo);
+        }
+
+        /* --- BARRA DE NAVEGACIÓN --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(255, 159, 243, 0.3);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--color-primario);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--color-texto);
+            font-weight: bold;
+            transition: color 0.3s, transform 0.2s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-primario);
+            transform: scale(1.1);
+        }
+
+        /* --- SECCIÓN HERO (PORTADA ARCOÍRIS) --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(255, 159, 243, 0.65), rgba(84, 160, 255, 0.65)), 
+                        url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&q=80&w=1500') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+            margin-top: 60px;
+            text-shadow: 2px 2px 8px rgba(95, 39, 205, 0.6);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.35rem;
+            max-width: 750px;
+            margin-bottom: 30px;
+        }
+
+        .btn-accion {
+            display: inline-block;
+            background-color: var(--color-acento);
+            color: var(--color-texto);
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(254, 202, 87, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-accion:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(254, 202, 87, 0.6);
+        }
+
+        /* --- SECCIONES COMUNES --- */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .seccion-titulo {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--color-texto);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .seccion-titulo::after {
+            content: '🌈🐾🌈';
+            display: block;
+            font-size: 1.5rem;
+            margin-top: 10px;
+        }
+
+        /* --- SECCIÓN: EL PROBLEMA (CONCIENTIZACIÓN) --- */
+        .mision-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .mision-texto p {
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+            color: #4a148c;
+        }
+
+        .mision-img img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(255, 159, 243, 0.4);
+            border: 8px solid #fff;
+        }
+
+        /* --- SECCIÓN: CÓMO AYUDAR CON LOS OSITOS --- */
+        #ayudar {
+            background-color: #fff;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .tarjetas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .tarjeta {
+            background-color: var(--color-fondo);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .tarjeta:nth-child(1) { border-color: var(--color-primario); }
+        .tarjeta:nth-child(2) { border-color: var(--color-secundario); }
+        .tarjeta:nth-child(3) { border-color: var(--color-acento); }
+
+        .tarjeta:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(95, 39, 205, 0.1);
+        }
+
+        .tarjeta .icono-osito {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .tarjeta h3 {
+            margin-bottom: 15px;
+            color: var(--color-texto);
+            font-size: 1.4rem;
+        }
+
+        /* --- SECCIÓN: REPORTE / ALERTA --- */
+        .reporte-container {
+            max-width: 650px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .reporte-container p {
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+
+        .formulario-amor {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(255, 159, 243, 0.2);
+            border: 3px dashed var(--color-primario);
+        }
+
+        .formulario-amor input, .formulario-amor textarea {
+            width: 100%;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            border: 2px solid #f0e6ff;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--color-texto);
+            outline: none;
+        }
+
+        .formulario-amor input:focus, .formulario-amor textarea:focus {
+            border-color: var(--color-primario);
+        }
+
+        .btn-enviar {
+            background-color: var(--color-verde);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-enviar:hover {
+            background-color: #10ac84;
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        footer {
+            background-color: var(--color-primario);
+            color: #fff;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 1rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* --- RESPONSIVIDAD --- */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .mision-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#inicio" class="logo">🌈 Huellas Cariñositas</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#problema">La Causa</a></li>
+                    <li><a href="#ayudar">Misión Rescate</a></li>
+                    <li><a href="#reportar">Llamado de Amor</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h1>¡Protege a nuestros amigos peludos!</h1>
+        <p>En "Quiéreme Mucho" sabemos que todos los animales merecen amor, respeto y un hogar calientito. ¡Acompáñanos a detener el abandono y la crueldad animal con el poder de la empatía!</p>
+        <a href="#ayudar" class="btn-accion">¿Cómo podemos ayudar?</a>
+    </section>
+
+    <section id="problema">
+        <h2 class="seccion-titulo">Ellos también sienten</h2>
+        <div class="mision-grid">
+            <div class="mision-texto">
+                <p>A veces, en la Tierra, algunos perritos y gatitos sufren de abandono en las calles o no reciben el cariño y los cuidados que merecen. Esto los pone muy tristes y desamparados.</p>
+                <p>El maltrato no es solo la violencia; también lo es dejarlos sin agua, comida, dejarlos solos en la intemperie o no llevarlos al veterinario cuando se sienten mal. ¡Los animales son seres sintientes con un corazón tan grande como el de los propios Ositos Cariñositos!</p>
+            </div>
+            <div class="mision-img">
+                <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=800" alt="Gatito lindo rescatado que necesita amor">
+            </div>
+        </div>
+    </section>
+
+    <section id="ayudar">
+        <h2 class="seccion-titulo">El Plan de los Ositos para Salvar Vidas</h2>
+        <div class="tarjetas-grid">
+            <div class="tarjeta">
+                <span class="icono-osito">💖</span>
+                <h3>Adopta con el Corazón</h3>
+                <p><strong>Tiernosito nos dice:</strong> Dale una segunda oportunidad a un animalito de un refugio. No compres mascotas; mejor salva una vida llenando tu hogar de amor sincero.</p>
+            </div>
+            <div class="tarjeta">
+                <span class="icono-osito">⭐</span>
+                <h3>Sé su Voz Protectora</h3>
+                <p><strong>Divertosito nos recuerda:</strong> Si ves que un animalito está en peligro o es maltratado, avísale a un adulto de confianza o a las autoridades de rescate. ¡Tu voz puede salvarlos!</p>
+            </div>
+            <div class="tarjeta">
+                <span class="icono-osito">🌈</span>
+                <h3>Cuidado Responsable</h3>
+                <p><strong>Generosita aconseja:</strong> Esterilizar a tus mascotas evita que nazcan más cachorros sin hogar. Cuídalos, vacúnalos y trátalos como a un miembro de tu familia.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="reportar">
+        <h2 class="seccion-titulo">¡Envía una Alerta de Cariño!</h2>
+        <div class="reporte-container">
+            <p>¿Conoces algún perrito o gatito que necesite ayuda urgente o un hogar? Cuéntanos su caso para enviar ayuda protectora y asesoría a través de las nubes de la amistad.</p>
+            <form class="formulario-amor" onsubmit="alert('¡Tu reporte ha sido recibido por los Ositos! Trabajaremos para guiar la ayuda hacia ese animalito.'); return false;">
+                <input type="text" placeholder="Tu nombre" required>
+                <input type="email" placeholder="Tu correo para estar en contacto" required>
+                <textarea rows="4" placeholder="Cuéntanos: ¿dónde está el animalito y qué ayuda necesita?" required></textarea>
+                <button type="submit" class="btn-enviar">¡Enviar Rayo de Rescate! 🐾</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Misión Huellas Cariñositas. Creado con el fin de concientizar sobre el bienestar animal.</p>
+    </footer>
+
+</body>
+</html>
